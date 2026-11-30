@@ -38,13 +38,23 @@ Yes
 */
 
 #include <stdio.h>
+#include <stdlib.h>
+
+int compare(const void *a, const void *b) {
+    return (*(int*)a - *(int*)b);
+}
+
 int is_prime(int num) {
-    if (num <= 1) return 0; // Numbers less than or equal to 1 are not prime
-    for (int i = 2; i * i <= num; i++) { // Check divisibility from 2 to sqrt(num)
+    if (num <= 1) return 0; 
+    if (num == 2) return 1;
+    if (num % 2 == 0) return 0;
+    // Check for factors from 3 to sqrt(num), skipping even numbers
+    for (int i = 3; i <= num / i; i += 2) { 
         if (num % i == 0) {
-            return 0; // Not prime if divisible by any number in this range
+            return 0; 
         }
     }
+    return 1; 
     return 1; // Prime if no divisors found
 }
 
@@ -56,7 +66,11 @@ int main() {
             scanf("%d", &arr[i]); // Read each integer
         }
 
-        // Sort the array using a simple bubble sort (or any sorting algorithm)
+        qsort(arr, n, sizeof(int), compare);
+
+        /*
+
+        // Sort the array using a simple bubble sort (or any sorting algorithm) timeout
         for (int i = 0; i < n - 1; i++) {
             for (int j = 0; j < n - 1 - i; j++) {
                 if (arr[j] > arr[j + 1]) {
@@ -66,6 +80,7 @@ int main() {
                 }
             }
         }
+            */
 
         // Find the middle element
         int mid_index = (n - 1) / 2; // For odd n, this gives the middle index; for even n, it gives the lower middle index
