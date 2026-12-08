@@ -7,6 +7,10 @@
 #include <float.h>
 
 #define PRICE 30
+
+void float_to_int();
+void int_to_float();
+
 int main()
 {
 	/* Data type introduction */
@@ -147,5 +151,27 @@ int main()
     
     printf("Press any key to continue...\n");
     getchar();
+
+
+    float_to_int();
+	int_to_float();
+
+
 	return EXIT_SUCCESS;
+}
+
+
+void int_to_float()
+{
+	int a=1;
+	float b = 33.14354f;
+	b = a;
+	printf("int_to_float: %f\n", b);
+}
+void float_to_int()
+{
+	int a = 1;
+	float b = 33.14354f;
+	a = b;
+	printf("float_to_int: %d\n",a);
 }
