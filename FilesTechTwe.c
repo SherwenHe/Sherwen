@@ -1,62 +1,36 @@
 #include <stdio.h>
 
-int main()
-{
-    FILE *fp = fopen("code.txt","r");
-
-    char c = fgetc(fp);
-    if( ferror(fp) )
-    {
-      printf("An error occurred while reading file.txt\n");
+int main() {
+    // 1. Open the file and check immediately
+    FILE *fp = fopen("code.txt", "r");
+    if (fp == NULL) {
+        printf("Fail to open file!\n");
+        return 1; // Exit immediately if opening fails
     }
-    clearerr(fp);
-    if( ferror(fp) )
-    {
-      printf("An error occurred while reading file.txt\n");
-    }    
-      
-    putchar('-1');
-    printf("\n");
-    if (fp != NULL)
-    {
-        while (!feof(fp))
-        {
-            printf("%c",fgetc(fp));
-        }
 
+    // 2. First read: use the return value to avoid reading extra data
+    printf("--- First read ---\n");
+    int c; // fgetc's return value must be stored in an int
+    while ((c = fgetc(fp)) != EOF) {
+        putchar(c);
     }
-    else
-        printf("fail to open!");
+
+    // 3. Check why reading ended (normal end or error)
+    if (ferror(fp)) {
+        printf("\nAn error occurred while reading.\n");
+    }
+
+    // 4. To read again, move the file pointer back to the beginning
+    rewind(fp); 
+
+    printf("\n--- Second read ---\n");
+    // 5. Second read
+    while ((c = fgetc(fp)) != EOF) {
+        putchar(c);
+    }
+
+    // 6. Close the file once
     fclose(fp);
-    
     printf("\n");
-    if (fp != NULL)
-    {
-        char ch = fgetc(fp);
-        while (!feof(fp))
-        {
-            putchar(ch);
-            ch = fgetc(fp);
-        }
-
-    }
-    else
-        printf("fail to open!");
-    fclose(fp);
     return 0;
 }
-
-/*
-The feof function does not check whether the current pointer points to the end of the file.
-Instead, it checks the return value of the previous read operation.
-If the previous read returned EOF, feof(fp) is true; otherwise, it is false.
-
-The fgetc function works by reading the content at the current pointer and then moving the pointer forward.
-
-When feof and fgetc are used together, this can cause EOF to be read one extra time:
-When fgetc reads the last character in the text file, fp points to that character. After fgetc returns the character,
-fp moves forward to EOF. In the next loop iteration, feof checks whether the end of the file has been reached.
-Because the previous fgetc call returned the last character in the file, feof still returns false even though fp now points to EOF.
-The loop continues, and the next iteration outputs the EOF value, although the pointer can no longer move forward.
-
-*/ 
