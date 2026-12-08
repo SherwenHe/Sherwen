@@ -19,7 +19,7 @@ void main(){
     fseek(fp,0,SEEK_END);
     fprintf(fp,"\n\n");
     int j=0;
-    for(i=0;i<1000;i++){
+    for(int i=0;i<1000;i++){
         {
             if(data[i]%7==0)
             {
